@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="BABY AI - Your personal AI assistant">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>BABY AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#19263b;--text:#edf4ff;--muted:#9eb0c8;--line:#293951;--accent:#78b7ff;--user:#24466d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100dvh}
+.app{max-width:900px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:3;background:#101827ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 15px;display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#274c78,#15243c);display:grid;place-items:center;font-size:23px}
+.brand{flex:1}.brand b{font-size:18px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px}
+.iconbtn,.chip,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit}
+.iconbtn{padding:9px 11px}.toolbar{padding:10px 13px;display:flex;gap:7px;overflow:auto;border-bottom:1px solid var(--line)}
+.chip{white-space:nowrap;font-size:12px;padding:8px 11px}.chip.active{background:#24466d;border-color:#4f86c0}
+main{flex:1;padding:18px 14px 130px}.welcome{text-align:center;padding:40px 15px 24px}.orb{width:76px;height:76px;margin:auto auto 15px;border-radius:25px;background:linear-gradient(135deg,#274c78,#15243c);display:grid;place-items:center;font-size:39px;box-shadow:0 12px 40px #0005}
+h1{font-size:27px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:570px;margin:22px auto}
+.suggestion{text-align:left;padding:13px;border-radius:15px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.suggestion b{display:block;font-size:13px;margin-bottom:4px}.suggestion span{font-size:11px;color:var(--muted)}
+.msg{max-width:790px;margin:13px auto;display:flex}.msg.user{justify-content:flex-end}.bubble{max-width:88%;padding:12px 14px;border-radius:17px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.user .bubble{background:var(--user);border-color:#365f89}
+.bubble .who{font-size:10px;color:var(--muted);margin-bottom:5px}.error{color:#ffb4a9}
+.composer{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,var(--bg) 20%);padding:20px 12px max(12px,env(safe-area-inset-bottom));z-index:4}
+.compose-inner{max-width:870px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:9px;display:flex;gap:7px;align-items:flex-end;box-shadow:0 10px 35px #0006}
+textarea{flex:1;resize:none;max-height:130px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px 7px}
+.send{background:#3979b9;border:0;font-weight:650;min-width:48px}.hint{text-align:center;color:var(--muted);font-size:10px;margin-top:7px}
+.panel{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:18px}.panelbox{max-width:520px;margin:35px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;max-height:85dvh;overflow:auto}
+.panelbox h2{margin-top:0}.field{display:block;margin:14px 0;color:var(--muted);font-size:12px}.field select,.field input{display:block;width:100%;margin-top:6px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.primary{background:#3979b9;border:0}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+@media(min-width:650px){main{padding-left:25px;padding-right:25px}.welcome{padding-top:60px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="logo">✦</div><div class="brand"><b>BABY AI</b><small>Your Personal Intelligence</small></div><button class="iconbtn" id="newChat" title="New chat">＋</button><button class="iconbtn" id="settings" title="Settings">⚙</button></header>
+<nav class="toolbar" aria-label="AI modes">
+<button class="chip active" data-mode="assistant">✨ Assistant</button><button class="chip" data-mode="study">📚 Study</button><button class="chip" data-mode="professor">👨‍🏫 Professor</button><button class="chip" data-mode="creative">🎨 Creative</button><button class="chip" data-mode="research">🔎 Research</button>
+</nav>
+<main id="chat">
+<section class="welcome" id="welcome"><div class="orb">✦</div><h1>नमस्कार! म BABY AI हुँ।</h1><div class="sub">तिम्रो personal AI assistant — के सहयोग गरूँ?</div>
+<div class="suggestions">
+<button class="suggestion" data-prompt="मलाई आजको पढाइको routine बनाइदेऊ।"><b>📚 Study plan</b><span>आजको पढाइ योजना बनाऊ</span></button>
+<button class="suggestion" data-prompt="यो विषयलाई सजिलो नेपालीमा उदाहरणसहित बुझाऊ: "><b>🧠 Learn something</b><span>कुनै विषय बुझाऊ</span></button>
+<button class="suggestion" data-prompt="मेरो लागि एउटा creative video concept बनाऊ।"><b>🎬 Creative ideas</b><span>नयाँ भिडियो आइडिया</span></button>
+<button class="suggestion" data-prompt="मलाई English speaking practice गराऊ।"><b>🗣️ English practice</b><span>बोल्ने अभ्यास गरौँ</span></button>
+</div></section>
+<div id="messages"></div>
+</main>
+<div class="composer"><div class="compose-inner"><button class="iconbtn" id="mic" title="Voice input">🎙️</button><textarea id="prompt" rows="1" placeholder="BABY AI लाई केही सोध..."></textarea><button class="iconbtn send" id="send">➤</button></div><div class="hint">BABY AI ले कहिलेकाहीँ गल्ती गर्न सक्छ — महत्त्वपूर्ण कुरा जाँच गर्नुहोस्।</div></div>
+</div>
+<div class="panel" id="settingsPanel"><div class="panelbox"><h2>⚙️ BABY AI Settings</h2>
+<label class="field">Response language<select id="language"><option>Nepali + English</option><option>Nepali</option><option>English</option><option>Hindi</option></select></label>
+<label class="field">Voice replies<select id="voice"><option value="off">Off</option><option value="on">On (if supported)</option></select></label>
+<p class="muted">तिम्रो chat यस browser को local storage मा राखिन्छ। यो starter app मा image generation, live web search, file upload र बाह्य apps का actions अझै जोडिएका छैनन्। ती सुविधाका लागि छुट्टाछुट्टै सुरक्षित integrations चाहिन्छन्।</p>
+<div class="actions"><button class="primary" id="saveSettings">Save settings</button><button id="clearHistory">Clear chat history</button><button id="closeSettings">Close</button></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s), messagesEl=$("#messages"), welcome=$("#welcome"), promptEl=$("#prompt");
+let mode="assistant", history=JSON.parse(localStorage.getItem("baby_history")||"[]");
+let language=localStorage.getItem("baby_language")||"Nepali + English", voice=localStorage.getItem("baby_voice")||"off";
+$("#language").value=language;$("#voice").value=voice;
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){messagesEl.innerHTML="";welcome.style.display=history.length?"none":"block";history.forEach(m=>addBubble(m.role,m.content,false));}
+function addBubble(role,content,save=true){welcome.style.display="none";const d=document.createElement("div");d.className="msg "+(role==="user"?"user":"assistant");d.innerHTML=`<div class="bubble"><div class="who">${role==="user"?"तिमी":"BABY AI"}</div>${esc(content)}</div>`;messagesEl.appendChild(d);window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});if(save){history.push({role,content});localStorage.setItem("baby_history",JSON.stringify(history.slice(-80)));}}
+async function send(text){text=(text??promptEl.value).trim();if(!text)return;promptEl.value="";promptEl.style.height="auto";addBubble("user",text);const loading=document.createElement("div");loading.className="msg";loading.innerHTML='<div class="bubble">BABY AI सोच्दैछ…</div>';messagesEl.appendChild(loading);
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,mode,language})});const data=await r.json();loading.remove();if(!r.ok)throw new Error(data.error||"Request failed");addBubble("assistant",data.answer);if(voice==="on"&&"speechSynthesis"in window){const u=new SpeechSynthesisUtterance(data.answer);u.lang=language==="English"?"en-US":language==="Hindi"?"hi-IN":"ne-NP";speechSynthesis.speak(u);}}
+catch(e){loading.remove();addBubble("assistant","⚠️ "+e.message);}}
+$("#send").onclick=()=>send();promptEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});promptEl.addEventListener("input",()=>{promptEl.style.height="auto";promptEl.style.height=Math.min(promptEl.scrollHeight,130)+"px";});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{promptEl.value=b.dataset.prompt;promptEl.focus();});
+$("#newChat").onclick=()=>{history=[];localStorage.removeItem("baby_history");render();};
+$("#settings").onclick=()=>$("#settingsPanel").style.display="block";$("#closeSettings").onclick=()=>$("#settingsPanel").style.display="none";
+$("#saveSettings").onclick=()=>{language=$("#language").value;voice=$("#voice").value;localStorage.setItem("baby_language",language);localStorage.setItem("baby_voice",voice);$("#settingsPanel").style.display="none";};
+$("#clearHistory").onclick=()=>{history=[];localStorage.removeItem("baby_history");render();};
+$("#mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("यो browser मा voice input उपलब्ध छैन। Chrome मा फेरि प्रयास गर्नुहोस्।");return;}const rec=new SR();rec.lang=language==="English"?"en-US":language==="Hindi"?"hi-IN":"ne-NP";rec.onresult=e=>{promptEl.value=e.results[0][0].transcript;};rec.start();};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
